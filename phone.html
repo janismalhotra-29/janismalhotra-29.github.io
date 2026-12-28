@@ -14,7 +14,7 @@ const phone=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.
 if(!phone()&&!(navigator.maxTouchPoints>0&&Math.min(screen.width,screen.height)<1100&&screen.height>screen.width))location.replace('./'+location.hash);
 else{
 const w=s>=300&&s<600?s:outerWidth>=300&&outerWidth<600?outerWidth:400,f=document.createElement('iframe');
-f.title='Janis Malhotra portfolio';f.src='./?m=7'+location.hash;
+f.title='Janis Malhotra portfolio';f.src='./?m=8'+location.hash;
 /* Always fill exactly what is visible, however the browser has zoomed this page. */
 const v=window.visualViewport,fit=()=>{const full=document.documentElement.clientWidth,W=v&&v.width>50?Math.min(full,v.width):full,H=v&&v.height>50?v.height:innerHeight,k=W/w;
 f.style.width=w+'px';f.style.height=H/k+'px';f.style.transform='scale('+k+')';f.style.left=(v?v.offsetLeft:0)+'px';f.style.top=(v?v.offsetTop:0)+'px'};

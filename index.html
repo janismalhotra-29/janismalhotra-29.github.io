@@ -43,7 +43,8 @@ p{margin:0}.soft{color:var(--soft)}
 .cover{display:none}.js .cover{display:grid;place-items:center;position:fixed;inset:0;z-index:90;background:#000;color:#fff;transition:transform .52s cubic-bezier(.7,0,.2,1)}
 .js .cover.up{transform:translateY(-100%)}.js .cover.down{transform:translateY(100%);transition:none}
 .cover .big{font-size:clamp(46px,9vw,140px);transition:opacity .7s .25s}.cover.dim .big{opacity:.72}
-@media (prefers-reduced-motion:reduce){.js .cover{display:none}}
+.js .cover:not(.live){animation:bail .4s 3.500s forwards}@keyframes bail{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce),(max-width:760px),(hover:none){.js .cover{display:none}}
 </style>
 <div class="cover" aria-hidden="true"><div class="big">Janis</div></div>
 
@@ -239,9 +240,28 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 </style>
 <section class="cta wrap" id="cta"><h2 data-l>Let's work|together</h2><a class="btn" href="#contact" data-mag data-r>Hire me <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></section>
 <footer class="foot wrap"><a class="big" href="#home">Janis</a><nav aria-label="Profiles"><a href="https://www.linkedin.com/in/janis-malhotra-6539b7352" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/janismalhotra-29" target="_blank" rel="noopener">GitHub</a><a href="#contact">Email</a></nav><p class="soft">Janis Malhotra, 2026</p></footer>
+<style>
+@media(max-width:760px){
+body::before{display:none}.top{background:#fbfaf8;backdrop-filter:none;padding-block:12px}
+section{padding-block:38px}.cta{padding-block:52px 60px}.hd{margin-bottom:22px}.intro{gap:14px;margin-bottom:20px}
+.menu{background:#fbfaf8;color:var(--ink)}.menu a{font-size:38px}
+.hero{height:calc(min(86vw,52vh)/.98 + 236px);height:calc(min(86vw,52svh)/.98 + 236px);min-height:0;max-height:none}.pic{width:min(86vw,52vh);width:min(86vw,52svh);bottom:114px}.strip{padding-block:18px}
+.fast{background:#fdeed8;color:var(--ink);padding:26px 22px;margin-top:4px}.fast h2 em{color:#a84a00}.fast .eye{color:#7a5a36}
+.fast .btn{background:var(--ink);color:#fff}.fast .btn.line{color:var(--ink);box-shadow:inset 0 0 0 1.500px var(--ink)}
+.four{margin-top:24px;gap:20px 0}.four>div{border-color:#0b0b0c26}.four b{font-size:36px}.four p{color:#4d4842;margin-top:8px}
+.chips{margin-top:22px;padding-top:18px;border-color:#0b0b0c26;gap:7px}.chips li{padding:6px 13px;font-size:14px;box-shadow:inset 0 0 0 1px #0b0b0c59}
+.win{top:auto;bottom:10px;left:10px;background:#fff;color:var(--ink);padding:7px 12px;border-radius:12px;font-size:12px;box-shadow:0 4px 14px #2a1c1026}.win b{font-size:18px;color:#a84a00}
+.gr{gap:10px}.gr>div,.gr>div:first-child{min-height:0}.gr b{margin-top:14px}.ctl{margin-top:18px}
+.svc a,.svc a+a{padding:20px 0}.svc .eye{margin-bottom:8px!important}.svc h3{font-size:20px}.svc h3 br{display:none}.svc p{margin-top:8px}.svc a>i{top:18px;bottom:auto;right:0}
+.tbl>div{padding:15px 0}.tl>div{padding:18px 0}.ct div{padding:15px 0}
+.ph1{padding-block:34px 14px}.ab{padding-top:28px;gap:24px}.ab p,.ph1 p{margin-top:16px}.num{margin-top:28px}.jr{gap:18px}
+.pj{padding-block:30px;gap:20px}.pj dl{margin:20px 0;gap:18px}.pj .q{margin:10px 0 12px}
+.con{min-height:0;padding-block:56px}.mail{margin:28px 0 18px}#v-home h2[style]{margin-bottom:24px!important}
+.js [data-r],.js [data-l],.js [data-hero] .ln{transform:translateY(26px);transition-duration:.55s}.js [data-r].in,.js [data-l].in,.js .in .ln{transform:none}
+}
+</style>
 <div class="ring" id="ring" aria-hidden="true"></div>
 
-<script src="lenis.min.js"></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -280,7 +300,7 @@ const certs=[['GenAI Data Analytics Simulation','Tata, on Forage, 2026'],['Data 
 const grades=[['B.Tech CSE, Data Science & AI','SRM University Delhi-NCR, Sonepat. 2024 to 2028 (expected)','9.52','CGPA',95.2],['Class XII','Non-Medical','94.8','%',94.8],['Class X','Secondary school','91.8','%',91.8]];
 $$('.gr').forEach(e=>e.innerHTML=grades.map((g,i)=>`<div data-r style="--d:${i*.1}s"><h3>${g[0]}</h3><p>${g[1]}</p><b><span data-n="${g[2]}">${g[2]}</span><small>${g[3]==='%'?'%':' '+g[3]}</small></b><i style="--v:${g[4]}%"></i></div>`).join(''));
 $('#rail').dataset.r='';$('#rail>div').innerHTML=[0,1,2].map(k=>projects.map((p,i)=>`<a class="card" href="#work" data-to="${p.id}" draggable="false"${k===1?'':' aria-hidden="true" tabindex="-1"'}><div class="shot"><img src="${src(p.img+'.jpg')}" width="1400" height="980" alt="${p.name} on a laptop and a phone"><span class="win"><b>${p.win[0]}</b><span>${p.win[1]}</span></span><span class="tag">View project ↗</span></div><div class="cap"><h3>${p.name}</h3><span>${p.kind}</span></div></a>`).join('')).join('');
-$$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><span class="eye" style="margin-bottom:26px">0${i+1}</span><h3>${t.replace('|','<br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="${src(im+'.jpg')}" alt="">${projects[p].name}</span></a>`).join(''));
+$$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><span class="eye" style="margin-bottom:26px">0${i+1}</span><h3>${t.replace('|',' <br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="${src(im+'.jpg')}" alt="">${projects[p].name}</span></a>`).join(''));
 $$('[data-skills]').forEach(e=>e.innerHTML=skills.map(s=>`<div data-r><b>${s[0]}</b><span class="soft">${s[1]}</span></div>`).join(''));
 $('#say').innerHTML=words.map(w=>`<figure><blockquote class="serif">“${w[0]}”</blockquote><figcaption><img src="${$('#pic img').src}" alt=""><span><b>Janis Malhotra</b><br><span class="soft">${w[1]}</span></span></figcaption></figure>`).join('');
 $('.ct').innerHTML=certs.map(c=>`<div data-r><b>${c[0]}</b><span class="soft">${c[1]}</span></div>`).join('');
@@ -294,7 +314,7 @@ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retu
 const arm=r=>$$('[data-r],[data-l],[data-n]',r).forEach(e=>{e.classList.remove('in');seen.observe(e)});
 
 /* smooth scrolling */
-const lenis=!calm&&fine&&window.Lenis?new Lenis({lerp:.1}):null;if(lenis){const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)}
+let lenis=null;if(!calm&&fine){const s=document.createElement('script');s.src='lenis.min.js';s.onload=()=>{lenis=new Lenis({lerp:.1});const f=t=>{lenis.raf(t);requestAnimationFrame(f)};requestAnimationFrame(f)};document.head.append(s)}
 const top=()=>lenis?lenis.scrollTo(0,{immediate:true,force:true}):scrollTo(0,0);
 /* pages and the black transition */
 const cover=$('.cover');let now='',busy=false,target='';
@@ -303,10 +323,10 @@ const page=()=>{const h=location.hash.slice(1);return names.includes(h)?h:'home'
 const swap=v=>{now=v;$$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));$('#cta').hidden=v==='contact';$$('.top nav a').forEach(a=>a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$$('[data-hero]').forEach(h=>h.classList.remove('in'));top();const p=target&&$('#p-'+target);target='';if(p)scrollTo(0,p.getBoundingClientRect().top+scrollY-78),lenis?.resize();dispatchEvent(new Event('scroll'))};
 const reveal=()=>{if(now==='home')row.enter();$('#v-'+now+' [data-hero]').classList.add('in');arm($('#v-'+now));arm($('#cta'))};
 const go=async first=>{if(busy)return;const v=page();if(v===now&&!first)return;busy=true;
- if(calm){swap(v);reveal();busy=false;return}
+ if(getComputedStyle(cover).display==='none'){swap(v);reveal();busy=false;return}cover.classList.add('live');
  lenis?.stop();
  if(!first){cover.classList.add('down');cover.classList.remove('up','dim');cover.offsetWidth;cover.classList.remove('down');await wait(540)}
- cover.classList.add('dim');swap(v);await Promise.all([wait(first?900:760),first&&document.fonts?Promise.race([document.fonts.ready,wait(2500)]):0]);
+ cover.classList.add('dim');swap(v);await Promise.all([wait(first?900:760),first&&document.fonts?Promise.race([document.fonts.ready,wait(1200)]):0]);
  cover.classList.add('up');await wait(170);reveal();await wait(380);lenis?.start();busy=false;if(page()!==now)go()};
 addEventListener('hashchange',()=>go());
 const menu=on=>{$('#menu').classList.toggle('on',on);$('#burger').setAttribute('aria-expanded',on);if(on)$('#shut').focus()};

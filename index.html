@@ -13,7 +13,9 @@ document.documentElement.classList.add('js');
 /* A phone with "Desktop site" on lays this page out about 980px wide. Send it to phone.html, which shows the phone layout. */
 (()=>{if(self!==top)return;const wide=matchMedia('(min-width:761px)');
 const phone=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);return a<600||(outerWidth>0&&outerWidth<600)||(screen.height/screen.width>1.7&&a<1050)};
-let again=0;const check=()=>{if(!wide.matches||!phone()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
+/* true only when the page is laid out wider than the screen really is, not when a phone is turned sideways */
+const squeezed=()=>{const l=document.documentElement.clientWidth,a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);return l>1.150*b||(matchMedia('(orientation:portrait)').matches&&(l>1.400*a||a>=600))};
+let again=0;const check=()=>{if(!wide.matches||!phone()||!squeezed()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
 const soon=()=>requestAnimationFrame(()=>requestAnimationFrame(check));
 addEventListener('DOMContentLoaded',soon);addEventListener('load',()=>{soon();setTimeout(check,700);setTimeout(check,2000)});addEventListener('resize',soon);addEventListener('pageshow',soon)})();
 </script>
@@ -58,7 +60,7 @@ p{margin:0}.soft{color:var(--soft)}
 
 <style>
 .top{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--gut);background:#fbfaf8d9;backdrop-filter:blur(14px)}
-.top>a:first-child{font:900 21px Archivo;font-stretch:112%;letter-spacing:-.02em;justify-self:start}
+.top>a:first-child{padding:11px 0;font:900 21px Archivo;font-stretch:112%;letter-spacing:-.02em;justify-self:start}
 .top nav{display:flex;gap:clamp(18px,2.400vw,38px);font-size:14px;font-weight:500}
 .top nav a{position:relative;padding:12px 2px}.top nav a::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.500px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .4s var(--ease)}
 .top nav a:hover::after,.top nav a[aria-current]::after{transform:none}.top nav a[aria-current]{font-weight:650}
@@ -98,7 +100,7 @@ p{margin:0}.soft{color:var(--soft)}
 <p class="hey serif"><span class="ln" style="--d:.1s"><span>Hey, there</span></span></p>
 <div class="hl" data-px="-.05"><b>Available for work</b><span class="eye">Haryana, India</span></div>
 <p class="hr soft" data-px="-.05">I build data and machine learning apps that people can open and use.</p>
-<div class="pic" id="pic"><div><img src="img/janis-shoulders.jpg" width="710" height="710" alt="Janis Malhotra smiling, in a dark green shirt" fetchpriority="high"></div></div>
+<div class="pic" id="pic"><div><img src="img/janis-upper.jpg" width="746" height="746" alt="Janis Malhotra smiling, in a dark green shirt" fetchpriority="high"></div></div>
 <h1 class="who"><span class="ln" style="--d:.35s"><span>I am</span></span><span class="ln" style="--d:.45s"><span>Janis</span></span></h1>
 <p class="role big"><span class="ln" style="--d:.5s"><span>AI &amp; data</span></span><span class="ln" style="--d:.6s"><span>developer</span></span></p>
 </section>
@@ -183,7 +185,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 .ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.ct div{padding:22px 0;border-top:1px solid var(--line)}.ct b{font-weight:650;display:block}
 @media(max-width:820px){.ab,.jr,.ct{grid-template-columns:1fr}.tl>div{grid-template-columns:1fr;gap:4px}.num{grid-template-columns:1fr 1fr}}
 </style>
-<section class="wrap ab" data-hero><div><h1><span class="ln"><span>A bit</span></span><span class="ln serif" style="--d:.1s;padding-block:.1em .2em"><span>about</span></span><span class="ln" style="--d:.2s"><span>myself</span></span></h1><p class="soft" data-r>I'm Janis, a computer science student who likes building projects that people can actually open and use.</p></div><figure data-r style="--d:.2s"><img src="img/janis-shoulders.jpg" width="710" height="710" alt="Portrait of Janis Malhotra"></figure></section>
+<section class="wrap ab" data-hero><div><h1><span class="ln"><span>A bit</span></span><span class="ln serif" style="--d:.1s;padding-block:.1em .2em"><span>about</span></span><span class="ln" style="--d:.2s"><span>myself</span></span></h1><p class="soft" data-r>I'm Janis, a computer science student who likes building projects that people can actually open and use.</p></div><figure data-r style="--d:.2s"><img src="img/janis-upper.jpg" width="746" height="746" alt="Portrait of Janis Malhotra"></figure></section>
 <section class="wrap jr"><h2 data-l>The|journey</h2><div><p data-r>I study Computer Science and Engineering, specialising in Data Science and Artificial Intelligence, at SRM University Delhi-NCR in Sonepat. So far I have built three web apps with live demos, two of them using machine learning.</p><p class="soft" data-r>I test on real data where I can: a real telecom operator's customers for TelcoPulse, and 540 real print jobs from a US printing plant for QualityGraph AI. I am ready to bring the same care to a data science or machine learning team.</p>
 <div class="num"><div><b data-n="9.52">9.52</b><span>CGPA in B.Tech CSE</span></div><div><b data-n="3">3</b><span>web apps with live demos</span></div><div><b data-n="94.8" data-s="%">94.8%</b><span>in Class XII, Non-Medical</span></div><div><b data-n="11">11</b><span>courses and certificates</span></div></div></div></section>
 <div class="strip xl" data-strip="2" data-t="Data science|Machine learning|Computer vision" aria-hidden="true"></div>
@@ -268,7 +270,8 @@ section{padding-block:38px}.cta{padding-block:52px 60px}.hd{margin-bottom:22px}.
 .js [data-r],.js [data-l],.js [data-hero] .ln{transform:translateY(26px);transition-duration:.55s}.js [data-r].in,.js [data-l].in,.js .in .ln{transform:none}
 }
 </style>
-<style>@media(min-width:761px){.hero{max-height:min(960px,68vw)}}</style>
+<style>@media(min-width:761px){.hero{max-height:min(960px,68vw)}}
+@media(min-width:761px) and (max-height:520px){.top{padding-block:6px}.hero{height:400px;min-height:0}.hey{font-size:42px;top:0}.pic{top:58px;width:auto;aspect-ratio:1}.hl,.hr{top:66px}.strip{padding-block:14px}section{padding-block:56px}}</style>
 <div class="ring" id="ring" aria-hidden="true"></div>
 
 <script>

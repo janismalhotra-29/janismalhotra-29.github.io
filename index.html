@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width">
 <title>Janis Malhotra | Portfolio</title>
 <meta name="claude:search" content="Personal portfolio website of Janis Malhotra, a B.Tech CSE (Data Science and AI) student. Six views (home, about, academics, skills, work, contact) with a black loading screen, moving word strips, a project slider and links to three live web apps. Bold black type on a warm white ground.">
 <meta name="description" content="Janis Malhotra, B.Tech CSE (Data Science and AI) student. Three live web apps in machine learning, computer vision and web monitoring.">
@@ -12,8 +12,8 @@
 document.documentElement.classList.add('js');
 /* A phone with "Desktop site" on lays this page out about 980px wide. Send it to phone.html, which shows the phone layout. */
 (()=>{if(self!==top)return;const wide=matchMedia('(min-width:761px)');
-const small=()=>navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<600||(outerWidth>0&&outerWidth<600)||innerHeight/innerWidth>1.6);
-let again=0;const check=()=>{if(!wide.matches||!small()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
+const phone=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);return a<600||(outerWidth>0&&outerWidth<600)||(b/a>1.7&&a<1050&&(screen.height>screen.width||navigator.maxTouchPoints>0))};
+let again=0;const check=()=>{if(!wide.matches||!phone()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
 const soon=()=>requestAnimationFrame(()=>requestAnimationFrame(check));
 addEventListener('DOMContentLoaded',soon);addEventListener('load',()=>{soon();setTimeout(check,700);setTimeout(check,2000)});addEventListener('resize',soon);addEventListener('pageshow',soon)})();
 </script>

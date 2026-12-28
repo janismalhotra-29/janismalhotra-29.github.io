@@ -79,8 +79,8 @@ p{margin:0}.soft{color:var(--soft)}
 .hero{position:relative;height:calc(100svh - 78px - clamp(66px,5.600vw,84px));min-height:500px;max-height:960px;padding:0;--b:clamp(16px,1.800vw,30px)}
 .hey{position:absolute;inset:.8vh 0 auto;text-align:center;font-size:clamp(46px,5.300vw,92px);line-height:1.2}
 .pic{position:absolute;left:50%;top:clamp(84px,8.300vw,150px);bottom:var(--b);width:36vw;transform:translateX(-50%)}
-.pic>div{position:absolute;inset:auto 0 0;height:90%;overflow:hidden;border-radius:26px 26px 0 0;background:radial-gradient(80% 75% at 50% 55%,#ffd9a0b3,#fff0 80%),linear-gradient(#fdf1de,#fdf6ec)}
-.pic img{position:absolute;left:50%;top:0;height:100.5%;width:auto;max-width:none;translate:-50% 0}
+.pic>div{position:absolute;inset:0;overflow:hidden;border-radius:26px 26px 0 0;background:radial-gradient(80% 75% at 50% 55%,#ffd9a0b3,#fff0 80%),linear-gradient(#fdf1de,#fdf6ec)}
+.pic img{position:absolute;left:50%;bottom:0;height:91%;width:auto;max-width:none;translate:-50% 0}
 .js .pic img{transform:translateY(34%);transition:transform 1.300s .1s var(--ease)}.js .in .pic img{transform:none}
 .who,.role{position:absolute;bottom:calc(var(--b) - .1em);line-height:.95}.who{left:var(--gut);font-size:clamp(46px,7vw,128px)}
 .role{right:var(--gut);text-align:right;font-size:clamp(22px,2.950vw,54px)}
@@ -88,7 +88,7 @@ p{margin:0}.soft{color:var(--soft)}
 .hl b{display:flex;align-items:center;gap:10px;font-weight:600}.hl b::before{content:"";width:8px;height:8px;border-radius:50%;background:#f08a24;animation:pulse 1.800s infinite}
 .eye{display:block;font:600 11.500px/1.5 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#7a7773}.hl .eye{margin-top:16px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #f08a2480}80%,100%{box-shadow:0 0 0 10px #f08a2400}}
-@media(max-width:760px){.hero{height:calc(100svh - 74px - 74px);min-height:540px;max-height:720px}.pic{width:min(86vw,52svh);top:auto;height:auto;bottom:112px;aspect-ratio:.98}.pic>div{height:100%}.hl{top:76px;left:0;right:0;max-width:none;display:grid;justify-items:center}.hl .eye,.hr{display:none}.who{font-size:48px}.role{font-size:22px}}
+@media(max-width:760px){.hero{height:calc(100svh - 74px - 74px);min-height:540px;max-height:720px}.pic{width:min(86vw,52svh);top:auto;height:auto;bottom:112px;aspect-ratio:.94}.hl{top:76px;left:0;right:0;max-width:none;display:grid;justify-items:center}.hl .eye,.hr{display:none}.who{font-size:48px}.role{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.js .pic img{opacity:1;transform:none}}
 .strip{overflow:hidden;white-space:nowrap;display:flex;font:760 clamp(17px,1.700vw,26px) Archivo;font-stretch:112%;text-transform:uppercase;color:#77747099;padding-block:26px}
 .strip div{flex:none;display:flex;will-change:transform}.strip span{padding-right:1.500em}.strip span::after{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:currentColor;margin-left:1.500em;vertical-align:.18em}
@@ -98,7 +98,7 @@ p{margin:0}.soft{color:var(--soft)}
 <p class="hey serif"><span class="ln" style="--d:.1s"><span>Hey, there</span></span></p>
 <div class="hl" data-px="-.05"><b>Available for work</b><span class="eye">Haryana, India</span></div>
 <p class="hr soft" data-px="-.05">I build data and machine learning apps that people can open and use.</p>
-<div class="pic" id="pic"><div><img src="img/janis.webp" width="944" height="908" alt="Janis Malhotra smiling, in a black blazer" fetchpriority="high"></div></div>
+<div class="pic" id="pic"><div><img src="img/janis-portrait.webp" width="736" height="1050" alt="Janis Malhotra smiling, in a dark green shirt" fetchpriority="high"></div></div>
 <h1 class="who"><span class="ln" style="--d:.35s"><span>I am</span></span><span class="ln" style="--d:.45s"><span>Janis</span></span></h1>
 <p class="role big"><span class="ln" style="--d:.5s"><span>AI &amp; data</span></span><span class="ln" style="--d:.6s"><span>developer</span></span></p>
 </section>
@@ -165,7 +165,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 
 <style>
 .say{max-width:1000px;margin:auto;text-align:center}.say .rail{padding:0;gap:0}.say figure{flex:0 0 100%;margin:0;scroll-snap-align:center;padding:0 10px;display:grid;align-content:center;justify-items:center;gap:26px}
-.say blockquote{margin:0;font-size:clamp(25px,3.300vw,48px);line-height:1.28;text-wrap:balance}.say figcaption{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;line-height:1.4}.say figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:55% 0;background:#fbdca9}
+.say blockquote{margin:0;font-size:clamp(25px,3.300vw,48px);line-height:1.28;text-wrap:balance}.say figcaption{display:flex;align-items:center;gap:12px;text-align:left;font-size:14px;line-height:1.4}.say figcaption img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fbdca9}
 </style>
 <section class="wrap"><h2 data-l style="margin-bottom:56px">In my words</h2><div class="say" data-r><div class="rail" id="say" tabindex="0" aria-label="Notes on my projects"></div><div class="ctl"><div class="bar"><i id="sbar"></i></div><button class="rnd" id="sp" aria-label="Previous note"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H2m5-5L2 8l5 5"/></svg></button><button class="rnd" id="sn" aria-label="Next note"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div></div></section>
 </div>
@@ -175,7 +175,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 <style>
 .ab{display:grid;grid-template-columns:1.450fr 1fr;gap:clamp(30px,5vw,90px);align-items:end;padding-top:clamp(40px,5vw,80px)}
 .ab h1{font-size:clamp(46px,9.200vw,150px)}.ab h1 .serif{font-size:.8em;line-height:1}
-.ab figure{margin:0;border-radius:26px 26px 0 0;background:radial-gradient(80% 75% at 50% 55%,#ffd9a0b3,#fff0 80%),linear-gradient(#fdf1de,#fdf6ec);overflow:hidden}.ab figure img{width:100%}
+.ab figure{margin:0;border-radius:26px 26px 0 0;background:radial-gradient(80% 75% at 50% 55%,#ffd9a0b3,#fff0 80%),linear-gradient(#fdf1de,#fdf6ec);overflow:hidden;aspect-ratio:1.020}.ab figure img{height:93%;width:auto;margin:7% auto 0}
 .ab p{font-size:clamp(17px,1.500vw,21px);max-width:44ch;margin-top:32px}
 .jr{display:grid;grid-template-columns:1fr 1.550fr;gap:40px}.jr div>p{max-width:62ch;font-size:18px}.jr div>p+p{margin-top:20px}
 .num{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:54px}.num b{display:block;font:900 clamp(34px,4.300vw,68px)/1 Archivo;font-stretch:112%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.num span{display:block;margin-top:10px;font-size:14px;color:var(--soft);max-width:17ch;line-height:1.45}
@@ -183,7 +183,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 .ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.ct div{padding:22px 0;border-top:1px solid var(--line)}.ct b{font-weight:650;display:block}
 @media(max-width:820px){.ab,.jr,.ct{grid-template-columns:1fr}.tl>div{grid-template-columns:1fr;gap:4px}.num{grid-template-columns:1fr 1fr}}
 </style>
-<section class="wrap ab" data-hero><div><h1><span class="ln"><span>A bit</span></span><span class="ln serif" style="--d:.1s;padding-block:.1em .2em"><span>about</span></span><span class="ln" style="--d:.2s"><span>myself</span></span></h1><p class="soft" data-r>I'm Janis, a computer science student who likes building projects that people can actually open and use.</p></div><figure data-r style="--d:.2s"><img src="img/janis.webp" width="944" height="908" alt="Portrait of Janis Malhotra"></figure></section>
+<section class="wrap ab" data-hero><div><h1><span class="ln"><span>A bit</span></span><span class="ln serif" style="--d:.1s;padding-block:.1em .2em"><span>about</span></span><span class="ln" style="--d:.2s"><span>myself</span></span></h1><p class="soft" data-r>I'm Janis, a computer science student who likes building projects that people can actually open and use.</p></div><figure data-r style="--d:.2s"><img src="img/janis-portrait.webp" width="736" height="1050" alt="Portrait of Janis Malhotra"></figure></section>
 <section class="wrap jr"><h2 data-l>The|journey</h2><div><p data-r>I study Computer Science and Engineering, specialising in Data Science and Artificial Intelligence, at SRM University Delhi-NCR in Sonepat. So far I have built three web apps with live demos, two of them using machine learning.</p><p class="soft" data-r>I test on real data where I can: a real telecom operator's customers for TelcoPulse, and 540 real print jobs from a US printing plant for QualityGraph AI. I am ready to bring the same care to a data science or machine learning team.</p>
 <div class="num"><div><b data-n="9.52">9.52</b><span>CGPA in B.Tech CSE</span></div><div><b data-n="3">3</b><span>web apps with live demos</span></div><div><b data-n="94.8" data-s="%">94.8%</b><span>in Class XII, Non-Medical</span></div><div><b data-n="11">11</b><span>courses and certificates</span></div></div></div></section>
 <div class="strip xl" data-strip="2" data-t="Data science|Machine learning|Computer vision" aria-hidden="true"></div>
@@ -253,7 +253,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 body::before{display:none}.top{background:#fbfaf8;backdrop-filter:none;padding-block:12px}
 section{padding-block:38px}.cta{padding-block:52px 60px}.hd{margin-bottom:22px}.intro{gap:14px;margin-bottom:20px}
 .menu{background:#fbfaf8;color:var(--ink)}.menu a{font-size:38px}
-.hero{height:calc(min(86vw,52vh)/.98 + 236px);height:calc(min(86vw,52svh)/.98 + 236px);min-height:0;max-height:none}.pic{width:min(86vw,52vh);width:min(86vw,52svh);bottom:114px}.strip{padding-block:18px}.who{font-size:min(48px,11.800vw)}.role{font-size:min(22px,5.300vw)}
+.hero{height:calc(min(86vw,52vh)/.94 + 236px);height:calc(min(86vw,52svh)/.94 + 236px);min-height:0;max-height:none}.pic{width:min(86vw,52vh);width:min(86vw,52svh);bottom:114px}.strip{padding-block:18px}.who{font-size:min(48px,11.800vw)}.role{font-size:min(22px,5.300vw)}
 .fast{background:#fdeed8;color:var(--ink);padding:26px 22px;margin-top:4px}.fast h2 em{color:#a84a00}.fast .eye{color:#7a5a36}
 .fast .btn{background:var(--ink);color:#fff}.fast .btn.line{color:var(--ink);box-shadow:inset 0 0 0 1.500px var(--ink)}
 .four{margin-top:24px;gap:20px 0}.four>div{border-color:#0b0b0c26}.four b{font-size:36px}.four p{color:#4d4842;margin-top:8px}
@@ -311,7 +311,7 @@ $$('.gr').forEach(e=>e.innerHTML=grades.map((g,i)=>`<div data-r style="--d:${i*.
 $('#rail').dataset.r='';$('#rail>div').innerHTML=[0,1,2].map(k=>projects.map((p,i)=>`<a class="card" href="#work" data-to="${p.id}" draggable="false"${k===1?'':' aria-hidden="true" tabindex="-1"'}><div class="shot"><img src="${src(p.img+'.jpg')}" width="1400" height="980" alt="${p.name} on a laptop and a phone"><span class="win"><b>${p.win[0]}</b><span>${p.win[1]}</span></span><span class="tag">View project ↗</span></div><div class="cap"><h3>${p.name}</h3><span>${p.kind}</span></div></a>`).join('')).join('');
 $$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><span class="eye" style="margin-bottom:26px">0${i+1}</span><h3>${t.replace('|',' <br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="${src(im+'.jpg')}" alt="">${projects[p].name}</span></a>`).join(''));
 $$('[data-skills]').forEach(e=>e.innerHTML=skills.map(s=>`<div data-r><b>${s[0]}</b><span class="soft">${s[1]}</span></div>`).join(''));
-$('#say').innerHTML=words.map(w=>`<figure><blockquote class="serif">“${w[0]}”</blockquote><figcaption><img src="${$('#pic img').src}" alt=""><span><b>Janis Malhotra</b><br><span class="soft">${w[1]}</span></span></figcaption></figure>`).join('');
+$('#say').innerHTML=words.map(w=>`<figure><blockquote class="serif">“${w[0]}”</blockquote><figcaption><img src="${window.FACE||'img/janis-face.webp'}" alt=""><span><b>Janis Malhotra</b><br><span class="soft">${w[1]}</span></span></figcaption></figure>`).join('');
 $('.ct').innerHTML=certs.map(c=>`<div data-r><b>${c[0]}</b><span class="soft">${c[1]}</span></div>`).join('');
 $('#pjs').innerHTML=projects.map(p=>`<article class="pj" id="p-${p.id}"><div class="pics"><div class="shot" data-r><img src="${src(p.img+'.jpg')}" width="1400" height="980" alt="${p.name} on a laptop and a phone"></div><div class="shot" data-r><img src="${src(p.img+'-dashboard.jpg')}" alt="The ${p.name} dashboard"></div></div><div><h2 data-l>${p.name}</h2><p class="q serif" data-r>${p.q}</p><p data-r>${p.text}</p><dl data-r>${p.nums.map(n=>`<div><dt>${n[0]}</dt><dd>${n[1]}</dd></div>`).join('')}</dl><p class="stack soft" data-r>${p.stack}</p><div class="acts" data-r><a class="btn" href="${p.live}" target="_blank" rel="noopener">Live demo ${arrow}</a><a class="btn line" href="${p.code}" target="_blank" rel="noopener">GitHub</a></div>${p.note?`<p class="stack soft" style="margin-top:14px">${p.note}</p>`:''}</div></article>`).join('');
 $$('[data-l]').forEach(h=>{h.innerHTML=h.innerHTML.split('|').map((t,i)=>`<span class="ln">${t}</span>`).join('')});

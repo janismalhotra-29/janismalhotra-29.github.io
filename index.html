@@ -96,6 +96,18 @@ p{margin:0}.soft{color:var(--soft)}
 <div class="strip" data-strip="1" data-t="Machine learning|Data analysis|Computer vision|Web apps|SQL|Explainable AI" aria-hidden="true"></div>
 
 <style>
+.fast{margin:clamp(16px,2vw,34px) var(--gut) 0;padding:clamp(28px,4vw,64px);border-radius:clamp(24px,2.600vw,40px);background:var(--ink);color:#fff}
+.fast h2{font-size:clamp(26px,3.500vw,56px);max-width:22ch}.fast h2 em{font-style:normal;color:#ffb35c}
+.fast .top2{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap}.fast .acts{margin:0}.fast .btn{background:#fff;color:var(--ink)}.fast .btn:hover{background:#ffb35c}.fast .btn.line{background:none;color:#fff;box-shadow:inset 0 0 0 1.500px #fff9}.fast .btn.line:hover{background:#fff;color:var(--ink)}
+.four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4.500vw,72px)}.four>div{padding-inline:clamp(12px,1.700vw,28px);border-left:1px solid #fff3}.four>div:first-child{padding-left:0;border:0}
+.four b{display:block;font:900 clamp(42px,5.900vw,100px)/1 Archivo;font-stretch:106%;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.four p{margin-top:14px;font-size:clamp(14px,1.150vw,17px);line-height:1.45;color:#ffffffc7;max-width:24ch}
+@media(max-width:860px){.four{grid-template-columns:1fr 1fr;gap:30px 0}.four>div:nth-child(odd){padding-left:0;border:0}}
+.win{position:absolute;left:clamp(12px,1.300vw,20px);top:clamp(12px,1.300vw,20px);display:flex;align-items:center;gap:10px;max-width:calc(100% - 24px);background:var(--ink);color:#fff;border-radius:16px;padding:10px 16px 10px 14px;font-size:13px;line-height:1.3;font-weight:500}.win b{font:900 clamp(21px,2vw,32px)/1 Archivo;font-stretch:108%;letter-spacing:-.03em;color:#ffb35c}.win span{max-width:19ch}
+</style>
+<section class="fast" data-r aria-label="Janis in numbers"><div class="top2"><h2>Looking for a <em>data science</em> or <em>ML</em> internship</h2><div class="acts"><a class="btn" href="#contact">Email me</a><a class="btn line" href="#work">Try my apps</a></div></div>
+<div class="four"><div><b data-n="9.52">9.52</b><p>CGPA in B.Tech CSE, Data Science &amp; AI</p></div><div><b data-n="3">3</b><p>live web apps you can open and try now</p></div><div><b data-n="72" data-s="%">72%</b><p>of leaving customers reached with only 20% of the calls</p></div><div><b data-n="11">11</b><p>courses and certificates, including IBM, Tata and BCG X</p></div></div></section>
+
+<style>
 .eye+h2{margin-top:10px}.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,3.600vw,56px)}.hd a{flex:none;font-weight:600;font-size:15px;white-space:nowrap;padding:10px 0;border-bottom:1.500px solid}
 .loop{overflow:hidden;padding-inline:var(--gut);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.loop.held{cursor:grabbing}.loop>div{display:flex;gap:clamp(14px,1.600vw,26px);will-change:transform}.loop img{-webkit-user-drag:none;pointer-events:none}.loop .card{flex-basis:min(45vw,760px)}
 .rail{display:flex;gap:clamp(14px,1.600vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding-inline:var(--gut);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
@@ -103,7 +115,7 @@ p{margin:0}.soft{color:var(--soft)}
 .shot{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1.430;background:#e9e2d9}.shot img{width:100%;height:100%;object-fit:cover;transition:transform 1.200s var(--ease)}
 a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 .tag{position:absolute;left:18px;bottom:18px;background:#fff;border-radius:99px;padding:9px 17px;font-size:14px;font-weight:600;opacity:0;transform:translateY(12px);transition:.5s var(--ease)}a:hover .tag,a:focus-visible .tag{opacity:1;transform:none}
-@media(hover:none){.tag{opacity:1;transform:none}}
+@media(hover:none){.tag{display:none}}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:18px;margin-top:18px}.cap h3{font-size:clamp(20px,2.300vw,36px)}.cap span{font-size:14px;color:var(--soft);text-align:right}
 .ctl{display:flex;align-items:center;gap:10px;margin-top:30px}.bar{flex:0 1 200px;height:2px;background:var(--line);margin-right:auto}.bar i{display:block;height:100%;width:34%;background:var(--ink)}
 .rnd{width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1.500px var(--line);display:grid;place-items:center;transition:.3s}.rnd:hover{background:var(--ink);color:#fff}
@@ -157,7 +169,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 .ab p{font-size:clamp(17px,1.500vw,21px);max-width:44ch;margin-top:32px}
 .jr{display:grid;grid-template-columns:1fr 1.550fr;gap:40px}.jr div>p{max-width:62ch;font-size:18px}.jr div>p+p{margin-top:20px}
 .num{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:54px}.num b{display:block;font:900 clamp(34px,4.300vw,68px)/1 Archivo;font-stretch:112%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.num span{display:block;margin-top:10px;font-size:14px;color:var(--soft);max-width:17ch;line-height:1.45}
-.tl{border-top:1px solid var(--line)}.tl>div{display:grid;grid-template-columns:1fr 1.400fr 2fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}.tl b{font-weight:650;font-size:18px}
+.tl{border-top:1px solid var(--line)}.tl>div{display:grid;grid-template-columns:1fr 1.400fr 2fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}.tl b{font:900 clamp(17px,1.550vw,23px)/1.1 Archivo;font-stretch:110%;letter-spacing:-.015em;text-transform:uppercase}.tl>div{align-items:center;border-radius:0}.tl>div>*{transition:transform .5s var(--ease),color .25s}@media(hover:hover){.tl>div:hover{background:var(--ink);color:#fff;border-radius:18px}.tl>div:hover .soft{color:#ffffffc7}.tl>div:hover>*{transform:translateX(22px)}}
 .ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.ct div{padding:22px 0;border-top:1px solid var(--line)}.ct b{font-weight:650;display:block}
 @media(max-width:820px){.ab,.jr,.ct{grid-template-columns:1fr}.tl>div{grid-template-columns:1fr;gap:4px}.num{grid-template-columns:1fr 1fr}}
 </style>
@@ -238,17 +250,17 @@ const GH='https://github.com/janismalhotra-29/';
 
 /* ---------- content: edit here ---------- */
 const projects=[
- {id:'telcopulse',name:'TelcoPulse',kind:'Customer churn prediction',img:'telcopulse',live:'https://telcopulse-85m7.onrender.com',code:GH+'telcopulse',
+ {id:'telcopulse',name:'TelcoPulse',win:['72%','of leavers found with 20% of the calls'],kind:'Customer churn prediction',img:'telcopulse',live:'https://telcopulse-85m7.onrender.com',code:GH+'telcopulse',
   q:'Which customers are about to leave, and who should the team call first?',
   text:'Predicts churn with LightGBM, explains each prediction with SHAP, and plans the calls within a budget. I repeated the method on a real telecom operator\'s public data to check that it holds up.',
   nums:[['0.84','ROC-AUC on IBM sample data'],['72%','of leavers reached by calling 20% of customers (20% at random)']],
   stack:'Python, FastAPI, LightGBM, SHAP, MLflow, SQLite, Docker, GitHub Actions, Render',note:'The free server sleeps, so the first load can take about a minute.'},
- {id:'qualitygraph',name:'QualityGraph AI',kind:'Factory defects and root cause',img:'qualitygraph',live:'https://qualitygraph-ai.vercel.app/',code:GH+'qualitygraph-ai',
+ {id:'qualitygraph',name:'QualityGraph AI',win:['540','real print jobs used to test it'],kind:'Factory defects and root cause',img:'qualitygraph',live:'https://qualitygraph-ai.vercel.app/',code:GH+'qualitygraph-ai',
   q:'A factory finds a bad part. Was it the metal, the machine or the shift?',
   text:'Compares material lots, machines and shifts with statistical tests, and names the one to check first. It also checks steel photos with YOLOv8, right in the browser.',
   nums:[['540','real print jobs from a US printing plant used for testing'],['6','kinds of steel surface defect it looks for']],
   stack:'Next.js, React, TypeScript, PyTorch, YOLOv8, ONNX Runtime, Three.js, Vercel'},
- {id:'competitor',name:'Competitor Intelligence',kind:'Nightly website monitoring',img:'competitor',live:'https://janismalhotra-29.github.io/competitor-intelligence/',code:GH+'competitor-intelligence',
+ {id:'competitor',name:'Competitor Intelligence',win:['Nightly','checks on rivals\' prices'],kind:'Nightly website monitoring',img:'competitor',live:'https://janismalhotra-29.github.io/competitor-intelligence/',code:GH+'competitor-intelligence',
   q:'Did a competitor change its price last night?',
   text:'Checks competitors\' websites every night, shows changes in prices and text, explains them in simple words with AI, and sends alerts to Slack or Discord.',
   nums:[['Nightly','checks of every page you follow'],['12 weeks','of price history on one chart']],
@@ -265,7 +277,7 @@ const certs=[['GenAI Data Analytics Simulation','Tata, on Forage, 2026'],['Data 
 
 const grades=[['B.Tech CSE, Data Science & AI','SRM University Delhi-NCR, Sonepat. 2024 to 2028 (expected)','9.52','CGPA',95.2],['Class XII','Non-Medical','94.8','%',94.8],['Class X','Secondary school','91.8','%',91.8]];
 $$('.gr').forEach(e=>e.innerHTML=grades.map((g,i)=>`<div data-r style="--d:${i*.1}s"><h3>${g[0]}</h3><p>${g[1]}</p><b><span data-n="${g[2]}">${g[2]}</span><small>${g[3]==='%'?'%':' '+g[3]}</small></b><i style="--v:${g[4]}%"></i></div>`).join(''));
-$('#rail').dataset.r='';$('#rail>div').innerHTML=[0,1,2].map(k=>projects.map((p,i)=>`<a class="card" href="#work" data-to="${p.id}" draggable="false"${k===1?'':' aria-hidden="true" tabindex="-1"'}><div class="shot"><img src="img/${p.img}.jpg" width="1400" height="980" alt="${p.name} on a laptop and a phone"><span class="tag">View project ↗</span></div><div class="cap"><h3>${p.name}</h3><span>${p.kind}</span></div></a>`).join('')).join('');
+$('#rail').dataset.r='';$('#rail>div').innerHTML=[0,1,2].map(k=>projects.map((p,i)=>`<a class="card" href="#work" data-to="${p.id}" draggable="false"${k===1?'':' aria-hidden="true" tabindex="-1"'}><div class="shot"><img src="img/${p.img}.jpg" width="1400" height="980" alt="${p.name} on a laptop and a phone"><span class="win"><b>${p.win[0]}</b><span>${p.win[1]}</span></span><span class="tag">View project ↗</span></div><div class="cap"><h3>${p.name}</h3><span>${p.kind}</span></div></a>`).join('')).join('');
 $$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><span class="eye" style="margin-bottom:26px">0${i+1}</span><h3>${t.replace('|','<br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="img/${im}.jpg" alt="">${projects[p].name}</span></a>`).join(''));
 $$('[data-skills]').forEach(e=>e.innerHTML=skills.map(s=>`<div data-r><b>${s[0]}</b><span class="soft">${s[1]}</span></div>`).join(''));
 $('#say').innerHTML=words.map(w=>`<figure><blockquote class="serif">“${w[0]}”</blockquote><figcaption><img src="img/janis.webp" alt=""><span><b>Janis Malhotra</b><br><span class="soft">${w[1]}</span></span></figcaption></figure>`).join('');

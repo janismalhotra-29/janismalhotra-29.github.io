@@ -10,12 +10,12 @@
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <script>
 document.documentElement.classList.add('js');
-/* A phone with "Desktop site" on asks for a 980px page. Show the phone layout anyway, enlarged to fill the screen. */
-(()=>{const w=innerWidth,h=innerHeight,sw=Math.min(screen.width,screen.height);
-if(self!==top||w<=760||!matchMedia('(pointer:coarse)').matches||!(sw<600||h/w>1.6))return;
-window.stop();const pw=sw>=300&&sw<600?sw:400,u=new URL(location.href);u.searchParams.set('m','1');
-document.documentElement.innerHTML='<head><title>Janis Malhotra | Portfolio</title></head><body style="margin:0;overflow:hidden;background:#fbfaf8"></body>';
-const f=document.createElement('iframe');f.title='Janis Malhotra portfolio';f.src=u;const fit=()=>{const k=innerWidth/pw;f.style.cssText=`border:0;display:block;position:fixed;left:0;top:0;width:${pw}px;height:${innerHeight/k}px;transform-origin:0 0;transform:scale(${k})`};fit();addEventListener('resize',fit);document.body.append(f)})();
+/* A phone with "Desktop site" on lays this page out about 980px wide. Send it to phone.html, which shows the phone layout. */
+(()=>{if(self!==top)return;const wide=matchMedia('(min-width:761px)');
+const small=()=>navigator.maxTouchPoints>0&&(Math.min(screen.width,screen.height)<600||(outerWidth>0&&outerWidth<600)||innerHeight/innerWidth>1.6);
+let again=0;const check=()=>{if(!wide.matches||!small()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
+const soon=()=>requestAnimationFrame(()=>requestAnimationFrame(check));
+addEventListener('DOMContentLoaded',soon);addEventListener('load',()=>{soon();setTimeout(check,700);setTimeout(check,2000)});addEventListener('resize',soon);addEventListener('pageshow',soon)})();
 </script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}

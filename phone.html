@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Janis Malhotra | Portfolio</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://janismalhotra-29.github.io/">
+<!-- No viewport tag on purpose: the browser then fits this page to the screen, and the phone layout inside is enlarged to match. -->
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#fbfaf8}iframe{position:fixed;left:0;top:0;border:0;transform-origin:0 0}</style>
+</head>
+<body>
+<script>
+const s=Math.min(screen.width,screen.height),phone=navigator.maxTouchPoints>0&&(s<600||(outerWidth>0&&outerWidth<600)||innerHeight/innerWidth>1.6);
+if(!phone)location.replace('./'+location.hash);
+else{
+const w=s>=300&&s<600?s:outerWidth>=300&&outerWidth<600?outerWidth:400,f=document.createElement('iframe');
+f.title='Janis Malhotra portfolio';f.src='./?m=1'+location.hash;
+const fit=()=>{const full=document.documentElement.clientWidth,k=full/w,h=innerHeight*(full/innerWidth);f.style.width=w+'px';f.style.height=h/k+'px';f.style.transform='scale('+k+')'};
+document.body.append(f);fit();addEventListener('resize',fit);addEventListener('load',fit);for(const t of[200,800,2000])setTimeout(fit,t)}
+</script>
+</body>
+</html>

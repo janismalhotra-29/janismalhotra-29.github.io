@@ -21,7 +21,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-grad
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:6px}
-h1,h2,h3,.big{font-family:Archivo,Arial Black,sans-serif;font-stretch:125%;font-weight:860;text-transform:uppercase;line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1,h2,h3,.big{font-family:Archivo,Arial Black,sans-serif;font-stretch:112%;font-weight:900;text-transform:uppercase;line-height:.98;letter-spacing:-.022em;margin:0;text-wrap:balance}
 h2{font-size:clamp(33px,5vw,78px)}h3{font-size:clamp(18px,1.700vw,25px);line-height:1.05}
 p{margin:0}.soft{color:var(--soft)}
 .serif{font-family:Playfair,Georgia,serif;font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.01em}
@@ -49,7 +49,7 @@ p{margin:0}.soft{color:var(--soft)}
 
 <style>
 .top{position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:16px var(--gut);background:#fbfaf8d9;backdrop-filter:blur(14px)}
-.top>a:first-child{font:860 21px Archivo;font-stretch:125%;letter-spacing:-.02em;justify-self:start}
+.top>a:first-child{font:900 21px Archivo;font-stretch:112%;letter-spacing:-.02em;justify-self:start}
 .top nav{display:flex;gap:clamp(18px,2.400vw,38px);font-size:14px;font-weight:500}
 .top nav a{position:relative;padding:12px 2px}.top nav a::after{content:"";position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.500px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .4s var(--ease)}
 .top nav a:hover::after,.top nav a[aria-current]::after{transform:none}.top nav a[aria-current]{font-weight:650}
@@ -67,33 +67,36 @@ p{margin:0}.soft{color:var(--soft)}
 <!-- HOME -->
 <div class="view" id="v-home">
 <style>
-.hero{position:relative;height:calc(100svh - 78px);min-height:560px;max-height:1000px;padding:0;overflow:clip}
-.hey{position:absolute;inset:1.500vh 0 auto;text-align:center;font-size:clamp(44px,5.400vw,92px);line-height:1.15}
-.pic{position:absolute;left:50%;bottom:0;height:calc(100% - clamp(84px,8.600vw,150px));aspect-ratio:.84;max-width:min(42vw,680px);transform:translateX(-50%)}
-.pic>div{height:100%;border-radius:28px 28px 0 0;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#ffd591,#fdebcd 60%,#f6efe4)}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:46% 0}
-.who,.role{position:absolute;bottom:clamp(20px,3.400vw,52px);font-size:clamp(38px,5.900vw,104px)}.who{left:var(--gut)}
-.role{right:var(--gut);text-align:right;font-size:clamp(19px,2.500vw,46px)}
-.hl,.hr{position:absolute;top:21%;font-size:14px;line-height:1.55}.hl{left:var(--gut)}.hr{right:var(--gut);max-width:23ch;text-align:right}
-.hl b{display:flex;align-items:center;gap:9px;font-weight:600}.hl b::before{content:"";width:8px;height:8px;border-radius:50%;background:#f08a24;animation:pulse 1.800s infinite}
+.hero{position:relative;height:calc(100svh - 78px - clamp(66px,5.600vw,84px));min-height:500px;max-height:960px;padding:0;--b:clamp(16px,1.800vw,30px)}
+.hey{position:absolute;inset:.8vh 0 auto;text-align:center;font-size:clamp(46px,5.300vw,92px);line-height:1.2}
+.pic{position:absolute;left:50%;top:clamp(84px,8.300vw,150px);bottom:var(--b);width:36vw;transform:translateX(-50%)}
+.pic>div{position:relative;height:100%;border-radius:26px 26px 0 0;background:radial-gradient(75% 60% at 50% 52%,#ffdfae8c,#fff0 75%),linear-gradient(#ffffffd9,#ffffff73)}
+.pic img{position:absolute;left:50%;bottom:0;height:88%;width:auto;max-width:none;translate:-50% 0}
+.js .pic img{opacity:0;transform:translateY(46px);transition:opacity .9s .22s ease-out,transform 1.200s .22s var(--ease)}.js .in .pic img{opacity:1;transform:none}
+.who,.role{position:absolute;bottom:calc(var(--b) - .1em);line-height:.95}.who{left:var(--gut);font-size:clamp(46px,7vw,128px)}
+.role{right:var(--gut);text-align:right;font-size:clamp(22px,2.950vw,54px)}
+.hl,.hr{position:absolute;top:clamp(100px,9.200vw,166px);font-size:clamp(13px,.95vw,15px);line-height:1.6}.hl{left:var(--gut)}.hr{right:var(--gut);max-width:27ch;text-align:right}
+.hl b{display:flex;align-items:center;gap:10px;font-weight:600}.hl b::before{content:"";width:8px;height:8px;border-radius:50%;background:#f08a24;animation:pulse 1.800s infinite}
+.eye{display:block;font:600 11.500px/1.5 Inter,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#7a7773}.hl .eye{margin-top:16px}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #f08a2480}80%,100%{box-shadow:0 0 0 10px #f08a2400}}
-@media(max-width:760px){.hero{min-height:600px;height:calc(100svh - 74px);max-height:780px}.pic{max-width:none;height:56%;bottom:112px}.pic>div{border-radius:24px}.hl{top:82px;left:0;right:0;display:grid;justify-items:center}.hl span,.hr{display:none}.who,.role{bottom:18px}.role{font-size:20px;bottom:21px}}
-.strip{overflow:hidden;white-space:nowrap;display:flex;font:760 clamp(17px,1.700vw,26px) Archivo;font-stretch:125%;text-transform:uppercase;color:#77747099;padding-block:26px}
+@media(max-width:760px){.hero{height:calc(100svh - 74px - 74px);min-height:540px;max-height:720px}.pic{width:86vw;top:118px;bottom:112px}.pic img{height:auto;width:92%;max-height:90%;object-fit:contain;object-position:50% 100%}.hl{top:76px;left:0;right:0;display:grid;justify-items:center}.hl .eye,.hr{display:none}.who{font-size:48px}.role{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.js .pic img{opacity:1;transform:none}}
+.strip{overflow:hidden;white-space:nowrap;display:flex;font:760 clamp(17px,1.700vw,26px) Archivo;font-stretch:112%;text-transform:uppercase;color:#77747099;padding-block:26px}
 .strip div{flex:none;display:flex;will-change:transform}.strip span{padding-right:1.500em}.strip span::after{content:"";display:inline-block;width:.3em;height:.3em;border-radius:50%;background:currentColor;margin-left:1.500em;vertical-align:.18em}
-.strip.xl{font-size:clamp(44px,8.500vw,138px);font-weight:860;color:var(--ink);letter-spacing:-.02em;padding-block:10px 0;line-height:1.1}.strip.xl span{padding-right:.5em}.strip.xl span::after{width:.2em;height:.2em;margin-left:.5em}
+.strip.xl{font-size:clamp(44px,8.500vw,138px);font-weight:900;color:var(--ink);letter-spacing:-.02em;padding-block:10px 0;line-height:1.1}.strip.xl span{padding-right:.5em}.strip.xl span::after{width:.2em;height:.2em;margin-left:.5em}
 </style>
 <section class="hero" data-hero>
 <p class="hey serif"><span class="ln" style="--d:.1s"><span>Hey, there</span></span></p>
-<div class="hl" data-px="-.05"><b>Open to internships</b><span class="soft">Haryana, India<br>SRM University, class of 2028</span></div>
+<div class="hl" data-px="-.05"><b>Open to internships</b><span class="eye">Haryana, India &nbsp; Class of 2028</span></div>
 <p class="hr soft" data-px="-.05">I build data and machine learning apps that people can open and use.</p>
 <div class="pic" id="pic"><div><img src="img/janis.webp" width="944" height="908" alt="Janis Malhotra smiling, in a black blazer" fetchpriority="high"></div></div>
 <h1 class="who"><span class="ln" style="--d:.35s"><span>I am</span></span><span class="ln" style="--d:.45s"><span>Janis</span></span></h1>
-<p class="role big"><span class="ln" style="--d:.5s"><span>Data Science</span></span><span class="ln" style="--d:.6s"><span>&amp; AI</span></span></p>
+<p class="role big"><span class="ln" style="--d:.5s"><span>AI &amp; data</span></span><span class="ln" style="--d:.6s"><span>developer</span></span></p>
 </section>
 <div class="strip" data-strip="1" data-t="Machine learning|Data analysis|Computer vision|Web apps|SQL|Explainable AI" aria-hidden="true"></div>
 
 <style>
-.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,3.600vw,56px)}.hd a{flex:none;font-weight:600;font-size:15px;white-space:nowrap;padding:10px 0;border-bottom:1.500px solid}
+.eye+h2{margin-top:10px}.hd{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:clamp(28px,3.600vw,56px)}.hd a{flex:none;font-weight:600;font-size:15px;white-space:nowrap;padding:10px 0;border-bottom:1.500px solid}
 .loop{overflow:hidden;padding-inline:var(--gut);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.loop.held{cursor:grabbing}.loop>div{display:flex;gap:clamp(14px,1.600vw,26px);will-change:transform}.loop img{-webkit-user-drag:none;pointer-events:none}.loop .card{flex-basis:min(45vw,760px)}
 .rail{display:flex;gap:clamp(14px,1.600vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);padding-inline:var(--gut);scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(47vw,760px);scroll-snap-align:start}
@@ -107,18 +110,18 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 @media(max-width:760px){.card,.loop .card{flex-basis:80vw}.cap{display:block}.cap span{display:block;text-align:left;margin-top:6px}}
 </style>
 <section style="padding-inline:0">
-<div class="hd wrap"><h2 data-l>Recent projects</h2><a href="#work" data-r>See all work</a></div>
+<div class="hd wrap"><div><span class="eye" data-r>Selected work</span><h2 data-l>Recent projects</h2></div><a href="#work" data-r>See all work</a></div>
 <div class="loop" id="rail" role="group" aria-label="Projects"><div></div></div>
 <div class="ctl wrap"><div class="bar"><i id="rbar"></i></div><button class="rnd" id="rp" aria-label="Previous project"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 8H2m5-5L2 8l5 5"/></svg></button><button class="rnd" id="rn" aria-label="Next project"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></button></div>
 </section>
 
 <style>
 .gr{display:grid;grid-template-columns:1.350fr 1fr 1fr;gap:clamp(12px,1.400vw,22px)}.gr>div{border-radius:24px;padding:clamp(22px,2.300vw,38px);background:#fff;box-shadow:0 0 0 1px var(--line);display:flex;flex-direction:column;min-height:clamp(270px,25vw,400px)}.gr>div:first-child{background:var(--ink);color:#fff;box-shadow:none}
-.gr b{font:860 clamp(50px,6.300vw,108px)/1 Archivo;font-stretch:118%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:auto;padding-top:22px}.gr b small{font-size:.42em;letter-spacing:-.02em}.gr p{margin-top:10px;font-size:15px;opacity:.72}
+.gr b{font:900 clamp(50px,6.300vw,108px)/1 Archivo;font-stretch:112%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-top:auto;padding-top:22px}.gr b small{font-size:.42em;letter-spacing:-.02em}.gr p{margin-top:10px;font-size:15px;opacity:.72}
 .gr i{display:block;height:4px;border-radius:9px;background:#8886;margin-top:22px;overflow:hidden}.gr i::after{content:"";display:block;height:100%;width:var(--v);background:currentColor;border-radius:9px;transition:width 1.500s .25s var(--ease)}.js .gr>div:not(.in) i::after{width:0}
 @media(max-width:860px){.gr{grid-template-columns:1fr 1fr}.gr>div{min-height:230px}.gr>div:first-child{grid-column:1/-1}}@media(max-width:440px){.gr>div{padding:20px}.gr b{font-size:42px}.gr>div:first-child b{font-size:74px}}
 </style>
-<section class="wrap" style="padding-top:0"><div class="hd"><h2 data-l>Academics</h2><a href="#academics" data-r>See more</a></div><div class="gr"></div></section>
+<section class="wrap" style="padding-top:0"><div class="hd"><div><span class="eye" data-r>My marks</span><h2 data-l>Academics</h2></div><a href="#academics" data-r>See more</a></div><div class="gr"></div></section>
 
 <style>
 .svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
@@ -130,13 +133,13 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 @media(max-width:980px){.svc{grid-template-columns:1fr 1fr}.svc a,.svc a+a{padding-left:0;padding-right:20px;border-right:0;border-bottom:1px solid var(--line)}.intro{grid-template-columns:1fr}.intro p{justify-self:start}}
 @media(max-width:520px){.svc{grid-template-columns:1fr}.svc a{padding-bottom:30px}.svc a>i{bottom:auto;top:28px;right:0}.svc h3{padding-right:50px}}
 </style>
-<section class="wrap"><div class="intro"><h2 data-l>I can help|you with</h2><p class="soft" data-r>From a messy spreadsheet to a working app: clean the data, train the model, explain the result and put it online.</p></div><div class="svc"></div></section>
+<section class="wrap"><div class="intro"><div><span class="eye" data-r>Capabilities</span><h2 data-l>I can help|you with</h2></div><p class="soft" data-r>From a messy spreadsheet to a working app: clean the data, train the model, explain the result and put it online.</p></div><div class="svc"></div></section>
 
 <style>
 .tbl{border-top:1px solid var(--line)}.tbl>div{display:grid;grid-template-columns:1fr 2fr;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease),opacity .9s var(--ease),transform .9s var(--ease)}.tbl>div:hover{padding-left:16px}
 .tbl b{font-weight:650;font-size:17px}@media(max-width:640px){.tbl>div{grid-template-columns:1fr;gap:4px}}
 </style>
-<section class="wrap"><div class="hd" style="justify-content:flex-end;text-align:right"><h2 data-l>Tools &amp; skills</h2></div><div class="tbl" data-skills></div></section>
+<section class="wrap"><div class="hd" style="justify-content:flex-end;text-align:right"><div><span class="eye" data-r>What I bring</span><h2 data-l>Tools &amp; skills</h2></div></div><div class="tbl" data-skills></div></section>
 
 <style>
 .say{max-width:1000px;margin:auto;text-align:center}.say .rail{padding:0;gap:0}.say figure{flex:0 0 100%;margin:0;scroll-snap-align:center;padding:0 10px;display:grid;align-content:center;justify-items:center;gap:26px}
@@ -150,10 +153,10 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 <style>
 .ab{display:grid;grid-template-columns:1.450fr 1fr;gap:clamp(30px,5vw,90px);align-items:end;padding-top:clamp(40px,5vw,80px)}
 .ab h1{font-size:clamp(46px,9.200vw,150px)}.ab h1 .serif{font-size:.8em;line-height:1}
-.ab figure{margin:0;border-radius:26px;overflow:hidden;background:radial-gradient(90% 70% at 50% 45%,#ffd591,#fdebcd 60%,#f6efe4)}.ab figure img{width:100%;aspect-ratio:.94;object-fit:cover;object-position:46% 0}
+.ab figure{margin:0;border-radius:26px 26px 0 0;background:radial-gradient(75% 60% at 50% 55%,#ffdfae8c,#fff0 75%),linear-gradient(#ffffffd9,#ffffff73);padding-top:34px}.ab figure img{width:100%}
 .ab p{font-size:clamp(17px,1.500vw,21px);max-width:44ch;margin-top:32px}
 .jr{display:grid;grid-template-columns:1fr 1.550fr;gap:40px}.jr div>p{max-width:62ch;font-size:18px}.jr div>p+p{margin-top:20px}
-.num{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:54px}.num b{display:block;font:860 clamp(34px,4.300vw,68px)/1 Archivo;font-stretch:125%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.num span{display:block;margin-top:10px;font-size:14px;color:var(--soft);max-width:17ch;line-height:1.45}
+.num{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:24px;margin-top:54px}.num b{display:block;font:900 clamp(34px,4.300vw,68px)/1 Archivo;font-stretch:112%;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.num span{display:block;margin-top:10px;font-size:14px;color:var(--soft);max-width:17ch;line-height:1.45}
 .tl{border-top:1px solid var(--line)}.tl>div{display:grid;grid-template-columns:1fr 1.400fr 2fr;gap:24px;padding:28px 0;border-bottom:1px solid var(--line)}.tl b{font-weight:650;font-size:18px}
 .ct{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 60px}.ct div{padding:22px 0;border-top:1px solid var(--line)}.ct b{font-weight:650;display:block}
 @media(max-width:820px){.ab,.jr,.ct{grid-template-columns:1fr}.tl>div{grid-template-columns:1fr;gap:4px}.num{grid-template-columns:1fr 1fr}}
@@ -189,7 +192,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 <style>
 .pj{display:grid;grid-template-columns:1.250fr 1fr;gap:clamp(28px,4.500vw,80px);align-items:center;padding-block:clamp(40px,5.500vw,90px);border-top:1px solid var(--line)}.pj:nth-child(even){grid-template-columns:1fr 1.250fr}.pj:nth-child(even) .pics{order:2}
 .pj h2{font-size:clamp(28px,3.500vw,56px)}.pj .q{font-size:clamp(20px,1.800vw,27px);line-height:1.35;margin:16px 0 18px}
-.pj dl{display:flex;gap:34px;margin:28px 0;flex-wrap:wrap}.pj dl div{flex:1 1 130px}.pj dt{font:860 clamp(28px,2.600vw,42px)/1 Archivo;font-stretch:125%;letter-spacing:-.02em}.pj dd{margin:8px 0 0;font-size:14px;color:var(--soft);line-height:1.45}
+.pj dl{display:flex;gap:34px;margin:28px 0;flex-wrap:wrap}.pj dl div{flex:1 1 130px}.pj dt{font:900 clamp(28px,2.600vw,42px)/1 Archivo;font-stretch:112%;letter-spacing:-.02em}.pj dd{margin:8px 0 0;font-size:14px;color:var(--soft);line-height:1.45}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.stack{font-size:14px}
 .pics{display:grid;gap:14px}.pics .shot+.shot{aspect-ratio:1.620}.pics .shot+.shot img{object-position:0 0}
 @media(max-width:900px){.pj,.pj:nth-child(even){grid-template-columns:1fr}.pj:nth-child(even) .pics{order:0}}
@@ -202,7 +205,7 @@ a:hover>.shot img,.shot:hover img{transform:scale(1.045)}
 <div class="view" id="v-contact">
 <style>
 .con{min-height:calc(100svh - 240px);display:grid;align-content:center;text-align:center;justify-items:center}.con h1{font-size:clamp(46px,9.600vw,160px)}.con h1 .serif{font-size:.8em}
-.mail{font:760 clamp(19px,3vw,46px) Archivo;font-stretch:118%;letter-spacing:-.02em;margin:46px 0 22px;border-bottom:2px solid;padding-bottom:4px;overflow-wrap:anywhere}
+.mail{font:760 clamp(19px,3vw,46px) Archivo;font-stretch:112%;letter-spacing:-.02em;margin:46px 0 22px;border-bottom:2px solid;padding-bottom:4px;overflow-wrap:anywhere}
 </style>
 <section class="wrap con" data-hero><h1><span class="ln serif" style="padding-block:.1em .2em"><span>Let's</span></span><span class="ln" style="--d:.1s"><span>talk</span></span></h1><p class="soft" data-r style="margin-top:20px;max-width:46ch;font-size:18px">I'm looking for a data science or machine learning internship. Email is the quickest way to reach me.</p>
 <a class="mail" data-r href="mailto:janism106@gmail.com">janism106@gmail.com</a>
@@ -259,7 +262,7 @@ const certs=[['GenAI Data Analytics Simulation','Tata, on Forage, 2026'],['Data 
 const grades=[['B.Tech CSE, Data Science & AI','SRM University Delhi-NCR, Sonepat. 2024 to 2028 (expected)','9.52','CGPA',95.2],['Class XII','Non-Medical','94.8','%',94.8],['Class X','Secondary school','91.8','%',91.8]];
 $$('.gr').forEach(e=>e.innerHTML=grades.map((g,i)=>`<div data-r style="--d:${i*.1}s"><h3>${g[0]}</h3><p>${g[1]}</p><b><span data-n="${g[2]}">${g[2]}</span><small>${g[3]==='%'?'%':' '+g[3]}</small></b><i style="--v:${g[4]}%"></i></div>`).join(''));
 $('#rail').dataset.r='';$('#rail>div').innerHTML=[0,1,2].map(k=>projects.map((p,i)=>`<a class="card" href="#work" data-to="${p.id}" draggable="false"${k===1?'':' aria-hidden="true" tabindex="-1"'}><div class="shot"><img src="img/${p.img}.jpg" width="1400" height="980" alt="${p.name} on a laptop and a phone"><span class="tag">View project ↗</span></div><div class="cap"><h3>${p.name}</h3><span>${p.kind}</span></div></a>`).join('')).join('');
-$$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><h3>${t.replace('|','<br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="img/${im}.jpg" alt="">${projects[p].name}</span></a>`).join(''));
+$$('.svc').forEach(e=>e.innerHTML=can.map(([t,d,p,im],i)=>`<a href="#work" data-to="${projects[p].id}" data-r style="--d:${i*.08}s"><span class="eye" style="margin-bottom:26px">0${i+1}</span><h3>${t.replace('|','<br>')}</h3><p>${d}</p><i>${arrow}</i><span class="peek" aria-hidden="true"><img src="img/${im}.jpg" alt="">${projects[p].name}</span></a>`).join(''));
 $$('[data-skills]').forEach(e=>e.innerHTML=skills.map(s=>`<div data-r><b>${s[0]}</b><span class="soft">${s[1]}</span></div>`).join(''));
 $('#say').innerHTML=words.map(w=>`<figure><blockquote class="serif">“${w[0]}”</blockquote><figcaption><img src="img/janis.webp" alt=""><span><b>Janis Malhotra</b><br><span class="soft">${w[1]}</span></span></figcaption></figure>`).join('');
 $('.ct').innerHTML=certs.map(c=>`<div data-r><b>${c[0]}</b><span class="soft">${c[1]}</span></div>`).join('');

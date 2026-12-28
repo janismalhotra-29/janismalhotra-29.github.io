@@ -12,7 +12,7 @@
 document.documentElement.classList.add('js');
 /* A phone with "Desktop site" on lays this page out about 980px wide. Send it to phone.html, which shows the phone layout. */
 (()=>{if(self!==top)return;const wide=matchMedia('(min-width:761px)');
-const phone=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);return a<600||(outerWidth>0&&outerWidth<600)||(b/a>1.7&&a<1050&&(screen.height>screen.width||navigator.maxTouchPoints>0))};
+const phone=()=>{const a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height);return a<600||(outerWidth>0&&outerWidth<600)||(screen.height/screen.width>1.7&&a<1050)};
 let again=0;const check=()=>{if(!wide.matches||!phone()){again=0;return}if(again&&performance.now()-again>250)location.replace('phone.html'+location.hash);else{again=again||performance.now();setTimeout(check,300)}};
 const soon=()=>requestAnimationFrame(()=>requestAnimationFrame(check));
 addEventListener('DOMContentLoaded',soon);addEventListener('load',()=>{soon();setTimeout(check,700);setTimeout(check,2000)});addEventListener('resize',soon);addEventListener('pageshow',soon)})();

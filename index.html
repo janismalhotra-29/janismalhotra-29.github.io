@@ -8,7 +8,15 @@
 <meta name="description" content="Janis Malhotra, B.Tech CSE (Data Science and AI) student. Three live web apps in machine learning, computer vision and web monitoring.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0b0c'/%3E%3Cpath d='M18 7h5v12a6.500 6.500 0 0 1-13 .5h5a1.500 1.500 0 0 0 3-.5z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.classList.add('js')</script>
+<script>
+document.documentElement.classList.add('js');
+/* A phone with "Desktop site" on asks for a 980px page. Show the phone layout anyway, enlarged to fill the screen. */
+(()=>{const w=innerWidth,h=innerHeight,sw=Math.min(screen.width,screen.height);
+if(self!==top||w<=760||!matchMedia('(pointer:coarse)').matches||!(sw<600||h/w>1.6))return;
+window.stop();const pw=sw>=300&&sw<600?sw:400,u=new URL(location.href);u.searchParams.set('m','1');
+document.documentElement.innerHTML='<head><title>Janis Malhotra | Portfolio</title></head><body style="margin:0;overflow:hidden;background:#fbfaf8"></body>';
+const f=document.createElement('iframe');f.title='Janis Malhotra portfolio';f.src=u;const fit=()=>{const k=innerWidth/pw;f.style.cssText=`border:0;display:block;position:fixed;left:0;top:0;width:${pw}px;height:${innerHeight/k}px;transform-origin:0 0;transform:scale(${k})`};fit();addEventListener('resize',fit);document.body.append(f)})();
+</script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format('woff2');font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:Playfair;src:url(fonts/playfair-italic.woff2) format('woff2');font-weight:400 900;font-style:italic;font-display:swap}
@@ -260,6 +268,7 @@ section{padding-block:38px}.cta{padding-block:52px 60px}.hd{margin-bottom:22px}.
 .js [data-r],.js [data-l],.js [data-hero] .ln{transform:translateY(26px);transition-duration:.55s}.js [data-r].in,.js [data-l].in,.js .in .ln{transform:none}
 }
 </style>
+<style>@media(min-width:761px){.hero{max-height:min(960px,68vw)}}</style>
 <div class="ring" id="ring" aria-hidden="true"></div>
 
 <script>
